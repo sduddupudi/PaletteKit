@@ -8,7 +8,7 @@ A small JavaScript library that gives your app 12 color palettes, light and dark
 
 ## Why I built it
 
-I wanted to change the green theme in [GoForDeals](https://github.com/sduddupudi/PriceDropFeed) without restyling every price, chart, button and saved item. The tricky part was deciding what to do with the same brand color in dark mode.
+I wanted to change the green theme in GoForDeals, a shopping app I was building, without restyling every price, chart, button and saved item. The tricky part was deciding what to do with the same brand color in dark mode.
 
 Take Ocean. Its blue link on white measures **6.94:1**. Keep that blue and switch the card underneath it to dark navy, and the ratio drops to **2.38:1**. PaletteKit switches the link to a lighter blue, bringing the ratio to **9.21:1**. A filled button also needs a different label color, so `on-accent` changes with it.
 

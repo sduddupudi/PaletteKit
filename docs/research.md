@@ -36,7 +36,7 @@ Run `npm run report` from the repository root. It reads the same [token generato
 3. Compute `(lighter + 0.05) / (darker + 0.05)`. Compare the full ratio with 4.5 before rounding for display. The playground uses 7 for its AAA text indicator. [WCAG 2.2 minimum contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Enhanced contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html)
 4. Check four foregrounds (`ink`, `muted`, `accent`, `strong`) against four backgrounds (`canvas`, `surface`, `field`, `soft`). Add `on-accent` over both `accent` and `strong`. That gives 18 pairs × 12 palettes × 2 modes, or **432 checks**.
 
-The closest pair is Olive light, `#616654` on `#eeefe7`, at **5.13:1**. All 432 pass the 4.5:1 check. The CSV stores the unrounded results so a change to any derived value is visible in code review. [Full results](contrast.csv)
+The closest pair is Olive light, `#616654` on `#eeefe7`, at **5.13:1**. All 432 pass the 4.5:1 check. The tests use full precision. Both CSVs record eight decimal places so different systems can reproduce the same files despite tiny differences in floating-point math. [Full results](contrast.csv)
 
 ### Where the checks end
 

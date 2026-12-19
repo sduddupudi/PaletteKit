@@ -2,6 +2,11 @@ import { writeFile } from 'node:fs/promises';
 import { contrast, palettes, tokens } from '../src/index.js';
 import { checks } from '../demo/checks.js';
 
+// Math.pow can vary by a few ulps across JS engines. Round only at the CSV boundary.
+function csvRow(row) {
+  return row.map(value => typeof value === 'number' ? value.toFixed(8) : value).join(',');
+}
+
 const rows = [];
 for (const palette of Object.keys(palettes)) {
   for (const mode of ['light', 'dark']) {
@@ -11,7 +16,7 @@ for (const palette of Object.keys(palettes)) {
     }
   }
 }
-const csv = ['palette,mode,text,background,text_hex,background_hex,contrast', ...rows.map(row => row.join(','))];
+const csv = ['palette,mode,text,background,text_hex,background_hex,contrast', ...rows.map(csvRow)];
 await writeFile(new URL('../docs/contrast.csv', import.meta.url), csv.join('\n') + '\n');
 const minimum = rows.reduce((low, row) => row[6] < low[6] ? row : low);
 console.log(rows.filter(row => row[6] >= 4.5).length + '/' + rows.length + ' at or above 4.5:1');
@@ -26,4 +31,4 @@ const comparison = Object.keys(palettes).map(name => {
 });
 const header = 'palette,dark_surface,light_accent,light_accent_ratio,dark_accent,dark_accent_ratio';
 await writeFile(new URL('../docs/dark-mode.csv', import.meta.url),
-  [header, ...comparison.map(row => row.join(','))].join('\n') + '\n');
+  [header, ...comparison.map(csvRow)].join('\n') + '\n');
