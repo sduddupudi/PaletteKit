@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaletteKit · Color playground</title>
+  <meta name="description" content="Try 12 light and dark palettes on a live chart, inspect text contrast and copy CSS custom properties.">
+  <link rel="stylesheet" href="./src/picker.css">
+  <link rel="stylesheet" href="./demo/site.css">
+  <script type="module" src="./demo/site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a href="./" class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>PaletteKit</a>
+      <nav>
+        <a href="#use">Quick start</a>
+        <a href="#research">Research</a>
+        <a href="https://github.com/sduddupudi/PaletteKit">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Palette playground<span>.</span></h1>
+        <p>Try a palette, check the contrast and copy the CSS.</p>
+      </div>
+      <div class="segments" id="mode" role="group" aria-label="Display mode">
+        <button data-mode="light">Light</button><button data-mode="dark">Dark</button><button data-mode="system">System</button>
+      </div>
+    </div>
+    <div id="ramp" role="group" aria-label="Color palette"></div>
+    <div class="studio">
+      <section class="panel preview">
+        <div class="row">
+          <h2>Contrast by palette</h2>
+          <div class="segments" id="range" role="group" aria-label="Text color on surface">
+            <button aria-pressed="true">Ink</button><button aria-pressed="false">Muted</button><button aria-pressed="false">Accent</button>
+          </div>
+        </div>
+        <div class="metric"><b id="total"></b><span id="change"></span></div>
+        <div id="contrast-chart" role="group" aria-label="Text contrast across palettes"></div>
+        <div class="row summary">
+          <span id="pair"></span>
+          <button class="primary" id="open-picker">Open picker</button>
+        </div>
+      </section>
+      <section class="panel inspect">
+        <div class="row">
+          <h2 id="selection"></h2>
+          <button class="primary" id="copy-css">Copy CSS</button>
+        </div>
+        <div id="tokens"></div>
+        <div class="row summary">
+          <a href="#research">Lowest of 18 pairs ↘</a><b id="score"></b>
+        </div>
+      </section>
+    </div>
+    <p id="message" role="status"></p>
+    <section id="use" class="info">
+      <div>
+        <h2>Quick start</h2>
+        <p>Copy the ten variables into your stylesheet or add the picker to your app. This playground uses the same package.</p>
+        <a href="https://github.com/sduddupudi/PaletteKit#installation">Installation and API ↗</a>
+      </div>
+      <div>
+        <pre><code id="snippet"></code></pre>
+        <button class="secondary" id="copy-js">Copy JavaScript</button>
+      </div>
+    </section>
+    <section id="research" class="info">
+      <div>
+        <h2>Contrast check</h2>
+        <p id="explanation"></p>
+        <p>These are solid text and background pairs. Check your own images, transparency, focus indicators and component states separately.</p>
+        <a href="https://github.com/sduddupudi/PaletteKit/blob/main/docs/research.md">Research and design decisions ↗</a>
+      </div>
+      <table>
+        <thead><tr><th>Text</th><th>Background</th><th>Ratio</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </section>
+    <footer>PaletteKit · MIT <a href="https://github.com/sduddupudi/PaletteKit/issues">Report an issue ↗</a></footer>
+  </main>
+</body>
+</html>

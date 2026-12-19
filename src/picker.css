@@ -1,0 +1,91 @@
+.pk-picker {
+  --pk-inset: 18px;
+  --pk-stop: calc(var(--pk-bottom, 18px) + env(safe-area-inset-bottom));
+  font: 500 14px/1.4 system-ui, sans-serif;
+}
+.pk-picker *, .pk-picker *::before { box-sizing: border-box; }
+.pk-picker button { cursor: pointer; border: 0; color: inherit; padding: 0; font: inherit; }
+.pk-picker .pk-trigger, .pk-picker section {
+  position: fixed;
+  inset: auto var(--pk-inset) var(--pk-stop) auto;
+  background: var(--pk-surface);
+  color: var(--pk-ink);
+  box-shadow: 0 8px 36px #05092026, 0 1px 5px #05092016;
+  border: 1px solid var(--pk-line);
+}
+.pk-picker.bottom-left :is(.pk-trigger, section) { right: auto; left: var(--pk-inset); }
+.pk-picker .pk-trigger {
+  z-index: var(--pk-z-index, 50);
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+.pk-picker .pk-trigger span {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: conic-gradient(#4884f2, #9945cd, #de416f, #f18f35, #e6c740, #35b486, #4884f2);
+  display: grid;
+  place-items: center;
+}
+.pk-picker .pk-trigger span::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: var(--pk-accent);
+  border: 3px solid var(--pk-surface);
+  border-radius: 50%;
+}
+.pk-picker section {
+  bottom: calc(var(--pk-stop) + 60px);
+  margin: 0;
+  padding: 16px;
+  width: min(348px, 100vw - 2 * var(--pk-inset));
+  max-height: calc(100dvh - var(--pk-stop) - 76px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  font: inherit;
+}
+.pk-picker header { display: flex; align-items: center; justify-content: space-between; font-size: 18px; }
+.pk-picker header button { background: none; font-size: 22px; width: 32px; height: 32px; }
+.pk-picker fieldset {
+  margin: 12px 0 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pk-picker legend { font-size: 13px; padding: 0 0 6px; color: var(--pk-muted); }
+.pk-picker label {
+  display: grid;
+  position: relative;
+  place-items: center;
+  cursor: pointer;
+  padding: 8px 5px;
+  gap: 5px;
+  border: 1px solid var(--pk-line);
+  border-radius: 9px;
+  font-size: 12px;
+}
+.pk-picker input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pk-picker label span { width: 100%; height: 22px; border-radius: 4px; }
+.pk-picker label:hover { background: var(--pk-field); }
+.pk-picker label:has(:checked) {
+  background: var(--pk-soft);
+  color: var(--pk-strong);
+  border-color: var(--pk-accent);
+  box-shadow: inset 0 0 0 1px var(--pk-accent);
+  font-weight: 700;
+}
+.pk-picker label:has(:focus-visible), .pk-picker button:focus-visible {
+  outline: 2px solid var(--pk-accent);
+  outline-offset: 2px;
+}
+@media (max-height: 500px) {
+  .pk-picker section { bottom: 10px; max-height: calc(100dvh - 20px); }
+}

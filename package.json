@@ -1,0 +1,45 @@
+{
+  "name": "@sduddupudi/palettekit",
+  "version": "0.1.0",
+  "description": "12 color palettes, light and dark themes, and a small optional picker for CSS custom properties.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sanjay Duddupudi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sduddupudi/PaletteKit.git"
+  },
+  "homepage": "https://sduddupudi.github.io/PaletteKit/",
+  "keywords": [
+    "css-variables",
+    "color-palettes",
+    "dark-mode",
+    "design-tokens",
+    "accessibility"
+  ],
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./picker.css": "./src/picker.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/colors.test.js",
+    "test:browser": "node tests/browser.js",
+    "test:types": "tsc --noEmit --strict --module nodenext --target es2022 tests/types.ts",
+    "report": "node scripts/report.js",
+    "check": "npm test && npm run test:types && npm run test:browser"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  }
+}
